@@ -33,18 +33,18 @@
 python -m pip install requests
 ```
 
-فایل `lib.py` را کنار فایل اصلی پروژه قرار دهید:
+فایل `splus.py` را کنار فایل اصلی پروژه قرار دهید:
 
 ```text
 my-bot/
-├── lib.py
+├── splus.py
 └── main.py
 ```
 
 ## ساخت اولین ربات
 
 ```python
-from lib import Bot
+from splus import Bot
 
 TOKEN = "YOUR_BOT_TOKEN"
 bot = Bot(TOKEN)
@@ -131,7 +131,7 @@ def update(update):
 علاوه بر handlerهای بالا، می‌توانید از مسیریاب مبتنی بر `Ctx` استفاده کنید. در این روش اطلاعات پیام، کاربر و چت در یک شیء یکپارچه در دسترس است.
 
 ```python
-from lib import Bot
+from splus import Bot
 
 bot = Bot("YOUR_BOT_TOKEN")
 
@@ -188,7 +188,7 @@ bot.run()
 ## دکمه‌های شیشه‌ای و Callback
 
 ```python
-from lib import Bot, button, inline_keyboard
+from splus import Bot, button, inline_keyboard
 
 bot = Bot("YOUR_BOT_TOKEN")
 
@@ -211,7 +211,7 @@ bot.run()
 برای ساخت داده Callback چندبخشی:
 
 ```python
-from lib import callback_data, parse_callback_data
+from splus import callback_data, parse_callback_data
 
 data = callback_data("product", 25, "info")
 # product:25:info
@@ -257,14 +257,14 @@ path = bot.download_file(file_id, dest="downloads/file.bin")
 info = bot.get_file(file_id)
 ```
 
-برای جزئیات پارامترهای هر نوع رسانه، امضای همان متد در `lib.py` را بررسی کنید؛ محدودیت‌ها و قالب‌های قابل قبول تابع API سروش‌پلاس هستند.
+برای جزئیات پارامترهای هر نوع رسانه، امضای همان متد در `splus.py` را بررسی کنید؛ محدودیت‌ها و قالب‌های قابل قبول تابع API سروش‌پلاس هستند.
 
 ## میان‌افزار و محدودسازی دسترسی
 
 میان‌افزارها روی handlerهای مسیریاب `Ctx` اعمال می‌شوند:
 
 ```python
-from lib import Bot, allow_users, only_private, log_updates
+from splus import Bot, allow_users, only_private, log_updates
 
 bot = Bot("YOUR_BOT_TOKEN")
 bot.use(
@@ -300,7 +300,7 @@ def handle_error(ctx, error):
 خطاهای API معمولاً از نوع `SplusError` هستند:
 
 ```python
-from lib import SplusError, is_rate_limited, is_forbidden
+from splus import SplusError, is_rate_limited, is_forbidden
 
 try:
     bot.send_message(chat_id, "سلام")
@@ -374,7 +374,7 @@ bot = Bot(
 اگر سرور دارای آدرس عمومی HTTPS دارید، می‌توانید به‌جای Long Polling از Webhook استفاده کنید:
 
 ```python
-from lib import Bot
+from splus import Bot
 
 bot = Bot("YOUR_BOT_TOKEN")
 
@@ -423,7 +423,7 @@ finally:
 
 ```python
 import os
-from lib import Bot
+from splus import Bot
 
 TOKEN = os.getenv("SPLUS_BOT_TOKEN")
 if not TOKEN:
